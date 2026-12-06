@@ -23,11 +23,11 @@ Notify and subscribe **whole Confluence groups** (including IdP-synced ones) —
 
 ## Architecture / platform notes
 
-- **Pure Forge, zero egress** → eligible for the *Runs on Atlassian* badge and the 100% revenue share
-  ("fully Forge" incentive). No external services, no LLM API, no containers → platform cost ≈ $0/month.
+- **Pure Forge, zero egress** → eligible for the *Runs on Atlassian* badge. No external services, no LLM API,
+  no containers.
 - UI Kit (`@forge/react`), storage via Forge KVS (`rule:*`, `snap:*`, `audit:log`).
 - Scopes: `storage:app`, `read:group:confluence`, `read:user:confluence`, `write:watcher:confluence`,
-  `write:comment:confluence`. Nothing else.
+  `write:comment:confluence`, `read:content.permission:confluence`, `read:space:confluence`. Nothing else.
 - Watching **on behalf of someone else** requires Confluence admin or space admin (REST v1 watch API).
   Manual actions run `asUser` first and fall back to `asApp`; scheduled syncs run `asApp` only, so for
   sync rules the **app user must be granted space admin** on the target space (Space settings →
