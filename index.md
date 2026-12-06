@@ -33,20 +33,6 @@ Notify and subscribe **whole Confluence groups** (including IdP-synced ones) —
   sync rules the **app user must be granted space admin** on the target space (Space settings →
   Permissions → add the app).
 
-## Things to verify live on the dev site (first deploy checklist)
-
-- [ ] `forge deploy` accepts the manifest (module names checked against docs, but the schema is validated server-side).
-- [ ] Storage-format mention markup (`<ac:link><ri:user ri:account-id/>`) triggers mention notifications from a v2 footer comment.
-- [ ] `asApp` watcher add succeeds once the app user has space admin; record which permission level is actually required.
-- [ ] Group picker returns IdP-synced groups (it should — it lists all site groups).
-
-## Before listing as paid (not needed for the demo)
-
-- Enable licensing in the manifest and check `license.isActive` in resolvers.
-- Marketplace Partner account + Partner Verification (**requires a registered business entity** — see `DOMANDA_FORUM.md`).
-- Privacy & security tab, EULA (Atlassian template), data-handling statements (this app stores only
-  accountIds, group ids/names and audit summaries in Forge storage — no content, no PII beyond accountId).
-
 ## Policies
 - [Security practices](./security)
 - [Privacy Policy](./privacy)
